@@ -33,11 +33,27 @@ function SecurityScoreCard({ scanResult }) {
 
             </div>
 
-            <span className="bg-green-900 text-green-400 px-3 py-1 rounded">
+            <div className="mt-5 border-t border-slate-700 pt-4">
 
-                {status}
+                <div className="text-sm text-slate-400">
+                    Overall Security Rating
+                </div>
 
+                 <span
+                    className={`inline-block mt-2 px-3 py-1 rounded-lg text-sm font-semibold ${
+                        score >= 90
+                            ? "bg-green-900 text-green-400"
+                            : score >= 75
+                            ? "bg-cyan-900 text-cyan-400"
+                            : score >= 50
+                            ? "bg-yellow-900 text-yellow-400"
+                            : "bg-red-900 text-red-400"
+                    }`}
+            >
+                    {status}
             </span>
+
+            </div>
 
         </div>
 

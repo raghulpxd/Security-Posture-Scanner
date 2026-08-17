@@ -1,0 +1,130 @@
+[
+    {
+        "url": "https://www.hackthissite.org/",
+        "timestamp": "03-08-2026 19:33",
+        "result": {
+            "summary": {
+                "score": 83,
+                "critical": {
+                    "count": 0,
+                    "issues": []
+                },
+                "high": {
+                    "count": 1,
+                    "issues": [
+                        "SSL Certificate is invalid or expired"
+                    ]
+                },
+                "medium": {
+                    "count": 3,
+                    "issues": [
+                        "NS record not found",
+                        "Missing X-Frame-Options",
+                        "Missing X-Content-Type-Options"
+                    ]
+                },
+                "low": {
+                    "count": 2,
+                    "issues": [
+                        "MX record not found",
+                        "TXT record not found"
+                    ]
+                },
+                "passed": {
+                    "count": 9,
+                    "checks": [
+                        "A Record Found",
+                        "Content-Security-Policy Present",
+                        "Strict-Transport-Security Present",
+                        "Referrer-Policy Present",
+                        "Port 80 is open",
+                        "Port 443 is open",
+                        "Technology stack identified",
+                        "robots.txt Present",
+                        "security.txt Present"
+                    ]
+                },
+                "scan_duration": "10.88 s"
+            },
+            "dns": {
+                "provider": "Unknown",
+                "records": {
+                    "NS": [],
+                    "A": [
+                        "137.74.187.104",
+                        "137.74.187.102",
+                        "137.74.187.100",
+                        "137.74.187.103",
+                        "137.74.187.101"
+                    ],
+                    "MX": [],
+                    "TXT": [],
+                    "CNAME": []
+                },
+                "issues": [
+                    "NS record not found",
+                    "MX record not found",
+                    "TXT record not found",
+                    "CNAME record not found"
+                ]
+            },
+            "ssl": {
+                "issuer": "Unknown",
+                "expiry": "",
+                "days_remaining": 0,
+                "valid": false,
+                "issues": [
+                    "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)"
+                ]
+            },
+            "headers": {
+                "headers": {
+                    "Content-Security-Policy": "child-src 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org discord.com; form-action 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org; upgrade-insecure-requests; report-uri https://hackthissite.report-uri.com/r/d/csp/enforce",
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                    "X-Frame-Options": null,
+                    "X-Content-Type-Options": null,
+                    "Referrer-Policy": "origin-when-cross-origin"
+                },
+                "issues": [
+                    "Missing X-Frame-Options",
+                    "Missing X-Content-Type-Options"
+                ]
+            },
+            "ports": {
+                "ip": "137.74.187.100",
+                "open_ports": [
+                    {
+                        "port": 80,
+                        "service": "HTTP"
+                    },
+                    {
+                        "port": 443,
+                        "service": "HTTPS"
+                    }
+                ],
+                "issues": []
+            },
+            "tech": {
+                "status": "Passed",
+                "findings": 0,
+                "technologies": [
+                    "Server: HackThisSite",
+                    "jQuery"
+                ],
+                "issues": []
+            },
+            "files": {
+                "status": "Warning",
+                "findings": 1,
+                "files": {
+                    "robots.txt": "Present",
+                    "security.txt": "Present",
+                    "sitemap.xml": "Missing (404)"
+                },
+                "issues": [
+                    "sitemap.xml not found"
+                ]
+            }
+        }
+    }
+]

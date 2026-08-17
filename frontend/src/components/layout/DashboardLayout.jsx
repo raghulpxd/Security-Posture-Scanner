@@ -9,12 +9,16 @@ import ShieldCard from "../cards/ShieldCard";
 import ScanSummaryCard from "../cards/ScanSummaryCard";
 import OverviewCard from "../cards/OverviewCard";
 import ScannerCard from "../cards/ScannerCard";
+import GeneralChat from "../GeneralChat";
+import Settings from "../Settings";
+import History from "../History";
 
 function DashboardLayout({ scanResult, setScanResult }) {
     const [showFixPanel, setShowFixPanel] = useState(false);
     const [chatInput, setChatInput] = useState("");
     const [chatMessages, setChatMessages] = useState([]);
     const [isFixBotLoading, setIsFixBotLoading] = useState(false);
+    const [currentPage, setCurrentPage] = useState("dashboard");
 
     const handleDownloadReport = () => {
         if (!scanResult) {
@@ -292,9 +296,64 @@ END OF REPORT
         }
     };
 
+if (currentPage === "chat") {
     return (
         <div className="flex h-screen bg-[#050B18] text-white">
-            <Sidebar />
+
+            <Sidebar
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+            />
+
+            <div className="flex-1">
+                <GeneralChat />
+            </div>
+
+        </div>
+    );
+}
+
+if (currentPage === "settings") {
+    return (
+        <div className="flex h-screen bg-[#050B18] text-white">
+
+            <Sidebar
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+            />
+
+            <div className="flex-1">
+                <Settings />
+            </div>
+
+        </div>
+    );
+}
+
+if (currentPage === "history") {
+    return (
+        <div className="flex h-screen bg-[#050B18] text-white">
+
+            <Sidebar
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+            />
+
+            <div className="flex-1">
+                <History />
+            </div>
+
+        </div>
+    );
+}
+
+    return (
+        <div className="flex h-screen bg-[#050B18] text-white">
+            
+            <Sidebar
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+             />
 
             <div className="flex-1 flex flex-col min-w-0">
                 <Topbar
@@ -303,26 +362,24 @@ END OF REPORT
                 />
 
                 <div className="flex-1 flex min-h-0">
-                    {/* LEFT: Dashboard */}
-                    <main
-                        className={`overflow-auto p-6 transition-all duration-300 custom-scrollbar ${
-                            showFixPanel ? "w-[68%]" : "w-full"
-                        }`}
-                    >
+
+                 {/* LEFT: Dashboard */}
+
+                     <main
+                            className={`overflow-auto p-6 transition-all duration-300 custom-scrollbar ${
+                                showFixPanel ? "w-[68%]" : "w-full"
+                         }`}
+                 >
                         {/* First Row */}
-                        <div className="grid grid-cols-12 gap-6">
-                            <div className="col-span-4">
+                            <div className="grid grid-cols-3 gap-6">
+
                                 <SecurityScoreCard scanResult={scanResult} />
-                            </div>
 
-                            <div className="col-span-3">
-                                <ShieldCard />
-                            </div>
+                                <ShieldCard scanResult={scanResult} />
 
-                            <div className="col-span-5">
                                 <ScanSummaryCard scanResult={scanResult} />
+
                             </div>
-                        </div>
 
                         {/* Second Row */}
                         <div className="grid grid-cols-5 gap-6 mt-6">
